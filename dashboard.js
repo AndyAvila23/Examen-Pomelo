@@ -83,9 +83,10 @@ function render() {
   el('projects').innerHTML = data.projects.map(p => {
     const used = total(forProject(p.id))
     const percent = Math.round(100 * used / (60 * p.budget))
+    const left = 60 * p.budget - used
     return '<article style="--accent:' + color(p.color) + '"><div class="line"><b class="label">' + escapeHTML(p.name) + '</b>' + actions('project', p) + '</div>' +
       '<div class="track"><div style="width:' + Math.min(100, percent) + '%"></div></div>' +
-      '<div class="line caption"><span>' + duration(used) + ' de ' + Number(p.budget) + ' h</span><b class="' + (percent > 100 ? 'danger' : '') + '">' + percent + ' %</b></div></article>'
+      '<div class="line caption"><span>' + duration(used) + ' de ' + Number(p.budget) + ' h · ' + (left >= 0 ? 'quedan ' + duration(left) : 'excedido por ' + duration(-left)) + '</span><b class="' + (percent > 100 ? 'danger' : '') + '">' + percent + ' %</b></div></article>'
   }).join('') || '<p>Crea tu primer proyecto para poder registrar sesiones.</p>'
   renderWeek()
 }
