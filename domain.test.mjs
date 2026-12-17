@@ -5,7 +5,7 @@ import { example, validate } from './server/domain.mjs'
 const copy = () => structuredClone(example)
 
 test('Acepta un espacio válido', () => {
-    assert.equal(validate(copy()), undefined)
+    assert.equal(
 })
 test('Rechaza una sesión de un proyecto que no existe', () => {
     const d = copy(); d.sessions[0].projectId = 'otro'
