@@ -1,7 +1,9 @@
 node_modules/
 dist/
 .vercel/
+.env.local
 .env*
+.vercel
 *.log
 .DS_Store
 *.local
@@ -9,3 +11,6 @@ dist/
 *.sqlite*
 supabase/.temp/
 supabase/.branches/
+
+.vercel
+.env*
